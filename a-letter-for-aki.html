@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Reminder for Aki</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, #29244f 0%, transparent 55%),
+    linear-gradient(160deg, #090d1d, #11132a 55%, #080b18);
+  color: #eeeaf9;
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+    radial-gradient(2px 2px at 80% 30%, #c8baff 99%, transparent),
+    radial-gradient(1px 1px at 40% 70%, white 99%, transparent),
+    radial-gradient(1px 1px at 70% 85%, white 99%, transparent),
+    radial-gradient(2px 2px at 20% 90%, #b8a5ff 99%, transparent);
+  background-size: 230px 230px;
+  opacity: .55;
+}
+
+.container {
+  position: relative;
+  width: min(90%, 620px);
+  margin: auto;
+  padding: 75px 0 55px;
+  text-align: center;
+}
+
+.moon {
+  font-size: 45px;
+  color: #d7c8ff;
+  text-shadow: 0 0 35px #aa8cff;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  to { text-shadow: 0 0 55px #b69bff; }
+}
+
+.eyebrow {
+  margin-top: 25px;
+  color: #b5a8d9;
+  font-size: 10px;
+  letter-spacing: 5px;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(52px, 12vw, 76px);
+  font-weight: 400;
+  margin: 12px 0;
+  letter-spacing: 1px;
+}
+
+h1 span { color: #c2a9ff; font-style: italic; }
+
+.subtitle {
+  color: #aaa6bd;
+  font-size: 14px;
+  line-height: 1.9;
+  font-weight: 300;
+}
+
+.line {
+  width: 55px;
+  height: 1px;
+  background: #8e78c4;
+  margin: 35px auto;
+}
+
+button {
+  background: linear-gradient(135deg, #8971c9, #574b91);
+  border: 1px solid #bba8ef66;
+  color: white;
+  padding: 15px 28px;
+  border-radius: 40px;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 30px #7861c533;
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 35px #9b80e977;
+}
+
+.letter {
+  display: none;
+  margin-top: 45px;
+  padding: 32px 27px;
+  text-align: left;
+  border: 1px solid #a995d444;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #1c1b36dd, #111629ee);
+  box-shadow: 0 20px 80px #0005;
+  animation: appear 1s ease;
+}
+
+.letter.show { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.letter h2 {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 35px;
+  color: #d1bfff;
+  margin-top: 0;
+}
+
+.letter p {
+  font-size: 14px;
+  line-height: 2;
+  color: #d0cbdc;
+  font-weight: 300;
+}
+
+.signature {
+  font-family: 'Cormorant Garamond', serif;
+  color: #c9b3ff;
+  font-size: 25px;
+  font-style: italic;
+  margin-top: 25px;
+}
+
+.extra {
+  margin-top: 30px;
+  padding: 22px;
+  border-radius: 14px;
+  background: #a58cfa12;
+  border: 1px solid #a58cfa33;
+}
+
+.extra p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  text-align: center;
+  color: #d9caff;
+}
+
+.footer {
+  margin-top: 65px;
+  font-size: 10px;
+  color: #77748e;
+  letter-spacing: 3px;
+}
+
+#sparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.spark {
+  position: absolute;
+  bottom: -20px;
+  animation: floatUp 5s linear forwards;
+  opacity: 0;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  20% { opacity: .8; }
+  100% { transform: translateY(-110vh) rotate(180deg); opacity: 0; }
+}
+
+@media(max-width: 480px) {
+  .container { padding-top: 60px; }
+  .letter { padding: 25px 20px; }
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+<div id="sparkles"></div>
+
+<main class="container">
+
+  <div class="moon">☾</div>
+
+  <div class="eyebrow">A SMALL MESSAGE FOR SOMEONE SPECIAL</div>
+
+  <h1>Dear <span>Aki</span>.</h1>
+
+  <p class="subtitle">
+    For the days when you forget just how much<br>
+    you deserve to appreciate yourself.
+  </p>
+
+  <div class="line"></div>
+
+  <p class="subtitle">
+    There is something I'd like you to read.
+  </p>
+
+  <button id="openBtn" onclick="openLetter()">
+    Open your little letter ♡
+  </button>
+
+  <section class="letter" id="letter">
+    <h2>A reminder for you.</h2>
+
+    <p>Dear Aki,</p>
+
+    <p>
+      I wish you could see yourself the way the people
+      who genuinely appreciate you do. Sometimes, I feel
+      like you're too hard on yourself, and you tend to
+      overlook the wonderful things that make you who you are.
+    </p>
+
+    <p>
+      Please don't measure your worth by your mistakes,
+      your insecurities, or the things you think you lack.
+      You are allowed to have flaws, make mistakes, and
+      have days when you don't feel your best.
+      None of those things make you any less worthy.
+    </p>
+
+    <p>
+      You don't have to be perfect to be appreciated.
+      You don't have to accomplish something extraordinary
+      to deserve kindness. Even on your quietest days,
+      you are still someone worth valuing.
+    </p>
+
+    <p>
+      I hope you slowly learn to be kinder to yourself.
+      I hope you celebrate your little victories, forgive
+      yourself for your mistakes, and stop seeing yourself
+      through such a critical lens.
+    </p>
+
+    <p>
+      And whenever you forget your worth, I hope this
+      little letter reminds you that someone sees so
+      many good things in you.
+    </p>
+
+    <p>
+      I won't pretend that a single message can erase
+      every doubt, but I hope I can remind you, through
+      my words and actions, that you deserve appreciation
+      and respect.
+    </p>
+
+    <div class="signature">
+      Always remember that, Aki. ♡
+    </div>
+
+    <div class="extra">
+      <p>
+        "You are enough, even on the days you
+        struggle to believe it."
+      </p>
+    </div>
+  </section>
+
+  <div class="footer">
+    WRITTEN WITH SINCERITY · JUST FOR AKI
+  </div>
+
+</main>
+
+<script>
+function openLetter() {
+  const letter = document.getElementById('letter');
+  const btn = document.getElementById('openBtn');
+
+  letter.classList.add('show');
+  btn.textContent = 'Your letter is open ♡';
+  btn.disabled = true;
+
+  for (let i = 0; i < 22; i++) {
+    setTimeout(createSparkle, i * 100);
+  }
+
+  setTimeout(() => {
+    letter.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  }, 250);
+}
+
+function createSparkle() {
+  const spark = document.createElement('div');
+  spark.className = 'spark';
+  spark.textContent = ['✦', '♡', '✧', '⋆'][
+    Math.floor(Math.random() * 4)
+  ];
+
+  spark.style.left = Math.random() * 100 + 'vw';
+  spark.style.fontSize = (10 + Math.random() * 15) + 'px';
+  spark.style.color = '#c9b5ff';
+  spark.style.animationDuration = (4 + Math.random() * 3) + 's';
+
+  document.getElementById('sparkles').appendChild(spark);
+
+  setTimeout(() => spark.remove(), 7500);
+}
+</script>
+</body>
+</html>
